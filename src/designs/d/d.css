@@ -8,9 +8,12 @@
   --sl6: #546881; --sl4: #8A98AB; --sl3: #A9B4C4; --sl2: #C9D1DC; --n300: #E4E7EC; --n100: #F5F6F8;
   --px: 80px; --py: 112px; --gap: 56px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  font-family: Montserrat, system-ui, sans-serif; color: var(--navy); background: #fff;
+  --body: 'Inter Variable', Inter, system-ui, sans-serif; --display: Montserrat, system-ui, sans-serif;
+  font-family: var(--body); color: var(--navy); background: #fff;
   overflow-x: clip; position: relative; }
 .pd *, .pd *::before, .pd *::after { box-sizing: border-box; }
+/* headings & display text stay Montserrat; everything else (body, descriptions, labels, buttons) is Inter */
+.pd :is(h1, h2, h3, h4, .pd-logo__box, .pd-kom__badge strong, .pd-kom__n, .pd-panel__st, .pd-mq__w, .pd-menu__links a, .pd-batcta__t) { font-family: var(--display); }
 .pd img { display: block; max-width: none; }
 .pd a, .pd button { -webkit-tap-highlight-color: transparent; }
 .pd :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }

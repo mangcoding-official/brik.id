@@ -70,7 +70,7 @@ export default function Catalog({ bp }) {
     const cards = el.querySelectorAll('.kt__card')
     const imgs = el.querySelectorAll('.kt__media img')
     const tl = gsap.timeline({ scrollTrigger: { trigger: track.current, start: 'top 85%' } })
-    tl.fromTo(cards, { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.3, ease: 'pe.inOut', stagger: 0.1, clearProps: 'clipPath' })
+    tl.fromTo(cards, { clipPath: 'inset(100% 0% 0% 0% round var(--r))' }, { clipPath: 'inset(0% 0% 0% 0% round var(--r))', duration: 1.3, ease: 'pe.inOut', stagger: 0.1, clearProps: 'clipPath' })
       .from(imgs, { scale: 1.35, duration: 1.6, ease: 'pe.out', stagger: 0.1 }, 0)
       .from(el.querySelectorAll('.kt__info, .kt__idx'), { opacity: 0, y: 24, duration: 0.8, ease: 'pe.out', stagger: 0.06 }, 0.6)
     return () => split.revert()

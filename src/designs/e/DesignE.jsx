@@ -223,6 +223,7 @@ export default function DesignE() {
         const S = { '': [36, 'rgba(255,255,255,0.55)', 'rgba(255,205,3,0)', 0], link: [64, '#FFCD03', 'rgba(255,205,3,0.08)', 0], view: [88, '#FFCD03', 'rgba(255,205,3,1)', 1] }[m]
         gsap.to(ring, { width: S[0], height: S[0], borderColor: S[1], backgroundColor: S[2], duration: 0.4, ease: 'power3.out', overwrite: 'auto' })
         gsap.to(label, { opacity: S[3], duration: 0.25, overwrite: 'auto' })
+        gsap.to(dot, { scale: m === 'view' ? 0 : 1, duration: 0.25, overwrite: 'auto' })
       }
     }
     const leave = () => { shown = false; gsap.to([dot, ring], { opacity: 0, duration: 0.3 }) }

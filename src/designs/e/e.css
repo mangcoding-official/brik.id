@@ -87,9 +87,10 @@ html.is-static .pe .nav { position: absolute; }
 /* cursor */
 .pe .cur__dot, .pe .cur__ring { display: none; }
 .pe.has-cursor .cur__dot, .pe.has-cursor .cur__ring { display: block; position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; }
+.pe.has-cursor .cur__ring { display: flex; align-items: center; justify-content: center; will-change: transform, width, height; }
 .pe .cur__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--y); }
 .pe .cur__ring { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .55); display: grid; place-items: center; }
-.pe .cur__ring span { font: 500 11px var(--mono); letter-spacing: 1.5px; color: var(--navy); opacity: 0; }
+.pe .cur__ring span { font: 500 11px/1 var(--mono); letter-spacing: 1.5px; padding-left: 1.5px; color: var(--navy); opacity: 0; white-space: nowrap; }
 
 /* ================= HERO ================= */
 .pe .hero { position: relative; height: 860px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--px) 48px; }

@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* Static mode (?static): every animation shows its final state. Used for screenshots. */
+html.is-static *, html.is-static *::before, html.is-static *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+
+/* ---------- design switcher (bottom-right) ---------- */
+.ds-toggle { position: fixed; right: 24px; bottom: 24px; z-index: 9999; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+  background: rgba(22, 28, 45, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 12px 32px rgba(0,0,0,.28); font-family: 'Geist Variable', system-ui, sans-serif; }
+.ds-toggle__label { padding: 0 10px 0 12px; font-size: 12px; color: #A9B4C4; white-space: nowrap; }
+.ds-toggle__btn { position: relative; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #C9D1DC; transition: color .25s; white-space: nowrap; }
+.ds-toggle__btn:hover { color: #fff; }
+.ds-toggle__btn[aria-pressed="true"] { color: #161C2D; }
+.ds-toggle__pill { position: absolute; inset: 4px auto 4px 0; border-radius: 999px; background: #FFCD03; transition: transform .45s cubic-bezier(.7,0,.2,1), width .45s cubic-bezier(.7,0,.2,1); z-index: -1; }
+.ds-toggle__btns { position: relative; display: flex; gap: 4px; isolation: isolate; }
+@media (max-width: 599px) { .ds-toggle { right: 12px; bottom: 12px; } .ds-toggle__label { display: none; } .ds-toggle__btn { padding: 8px 14px; font-size: 12px; } }
+html.is-static .ds-toggle { display: none; }
+
+.ds-curtain { position: fixed; inset: 0; z-index: 9998; background: #161C2D; pointer-events: none; transform: translateY(100%); visibility: hidden; }
+.ds-curtain.is-on { visibility: visible; }
